@@ -1,0 +1,76 @@
+:root {
+  --bg-color: #0D0208;
+  --primary-green: #00FF41;
+  --secondary-green: #008F11;
+  --dark-green: #003B00;
+  --glow-green: #00FF41;
+  --terminal-bg: rgba(13, 2, 8, 0.85);
+  --border-color: #00FF41;
+}
+
+/* Text glow effect */
+.glow-text {
+  text-shadow:
+    0 0 5px var(--glow-green),
+    0 0 10px var(--glow-green),
+    0 0 20px var(--glow-green),
+    0 0 40px var(--secondary-green);
+}
+
+/* Box glow effect */
+.glow-box {
+  box-shadow:
+    0 0 5px var(--glow-green),
+    0 0 10px var(--glow-green),
+    0 0 20px var(--secondary-green),
+    inset 0 0 5px var(--dark-green);
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background-color: var(--primary-green);
+  animation: blink 1s infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  box-shadow: 0 0 5px var(--glow-green);
+}
+
+/* Typing animation base */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  border-left: 1px solid var(--dark-green);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-green);
+  box-shadow: 0 0 5px var(--glow-green);
+}
+
+/* Selection color */
+::selection {
+  background: var(--secondary-green);
+  color: var(--bg-color);
+}

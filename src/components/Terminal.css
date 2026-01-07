@@ -1,0 +1,116 @@
+.terminal {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 800px;
+  height: 80vh;
+  max-height: 700px;
+  background: var(--terminal-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background: rgba(0, 255, 65, 0.1);
+  border-bottom: 1px solid var(--secondary-green);
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.terminal-button.red {
+  background: #ff5f56;
+  box-shadow: 0 0 5px #ff5f56;
+}
+
+.terminal-button.yellow {
+  background: #ffbd2e;
+  box-shadow: 0 0 5px #ffbd2e;
+}
+
+.terminal-button.green {
+  background: #27ca40;
+  box-shadow: 0 0 5px #27ca40;
+}
+
+.terminal-title {
+  font-size: 12px;
+  color: var(--primary-green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--glow-green);
+}
+
+.terminal-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--secondary-green);
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-green);
+  box-shadow: 0 0 5px var(--glow-green);
+}
+
+.status-indicator.loading {
+  animation: pulse 0.5s ease-in-out infinite;
+  background: #ffbd2e;
+  box-shadow: 0 0 5px #ffbd2e;
+}
+
+.status-indicator.ready {
+  background: var(--primary-green);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.terminal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .terminal {
+    width: 95%;
+    height: 90vh;
+    max-height: none;
+    border-radius: 4px;
+  }
+
+  .terminal-title {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .terminal-status {
+    font-size: 9px;
+  }
+}
